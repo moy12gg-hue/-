@@ -1,0 +1,6 @@
+{
+  "name": "كشري ريان - الدلنجات",
+  "description": "موقع مطعم كشري ريان في شارع الجلاء، الدلنجات، محافظة البحيرة. مفتوح 24 ساعة — أكل داخل المطعم، تيك أواي، وتوصيل سريع عبر المكالمة أو واتساب.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

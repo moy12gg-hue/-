@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#24160f" />
+    <title>لوحة تحكم كشري شيخ البلد</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+
+  <body class="admin-page">
+    <!-- الهيدر المستقل للوحة التحكم -->
+    <header class="admin-page-topbar">
+      <div class="container admin-page-topbar-inner">
+        <div class="admin-page-brand">
+          <h1 id="admin-page-title">لوحة تحكم كشري شيخ البلد</h1>
+          <p id="admin-page-subtitle">إدارة المنتجات، الأسعار، التصنيفات وبيانات المطعم — التغييرات تظهر فورًا في المنيو.</p>
+        </div>
+
+        <div class="admin-page-actions">
+          <button
+            type="button"
+            class="lang-toggle"
+            id="admin-lang-btn"
+            aria-label="Switch language to English"
+          >
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span id="admin-lang-label">EN</span>
+          </button>
+
+          <a href="./index.html" class="btn btn-dark btn-sm" id="view-menu-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+            <span id="view-menu-label">عرض المنيو</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container admin-page-main">
+      <div class="admin-page-shell">
+        <!-- تبويبات الإدارة -->
+        <nav class="admin-tabs" role="tablist" aria-label="أقسام لوحة التحكم" id="admin-tabs">
+          <button
+            type="button"
+            class="admin-tab"
+            role="tab"
+            id="tab-btn-products"
+            aria-selected="true"
+            aria-controls="pane-products"
+            data-tab="products"
+          >
+            المنتجات
+          </button>
+          <button
+            type="button"
+            class="admin-tab"
+            role="tab"
+            id="tab-btn-categories"
+            aria-selected="false"
+            aria-controls="pane-categories"
+            data-tab="categories"
+          >
+            التصنيفات
+          </button>
+          <button
+            type="button"
+            class="admin-tab"
+            role="tab"
+            id="tab-btn-info"
+            aria-selected="false"
+            aria-controls="pane-info"
+            data-tab="info"
+          >
+            بيانات المطعم
+          </button>
+          <button
+            type="button"
+            class="admin-tab"
+            role="tab"
+            id="tab-btn-qr"
+            aria-selected="false"
+            aria-controls="pane-qr"
+            data-tab="qr"
+          >
+            باركود المنيو
+          </button>
+          <button
+            type="button"
+            class="admin-tab"
+            role="tab"
+            id="tab-btn-backup"
+            aria-selected="false"
+            aria-controls="pane-backup"
+            data-tab="backup"
+          >
+            التصدير والنسخ
+          </button>
+        </nav>
+
+        <div class="admin-body">
+          <!-- ================= 1. تبويب المنتجات ================= -->
+          <section id="pane-products" role="tabpanel" aria-labelledby="tab-btn-products">
+            <div class="admin-pane-toolbar">
+              <div class="admin-stats" id="admin-stats"></div>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-show-add-form">
+                + إضافة منتج جديد
+              </button>
+            </div>
+
+            <!-- نموذج إضافة / تعديل منتج -->
+            <form class="admin-card" id="product-form" hidden novalidate>
+              <div class="admin-card-title">
+                <span id="product-form-title">إضافة منتج جديد</span>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-cancel-product">إلغاء</button>
+              </div>
+
+              <input type="hidden" id="prod-id" />
+
+              <div class="admin-form-grid">
+                <div class="form-field">
+                  <label for="prod-name-ar" id="lbl-prod-name-ar">اسم الصنف (بالعربي) *</label>
+                  <input type="text" id="prod-name-ar" class="form-input" required />
+                </div>
+
+                <div class="form-field">
+                  <label for="prod-name-en" id="lbl-prod-name-en">اسم الصنف (بالإنجليزي)</label>
+                  <input type="text" id="prod-name-en" class="form-input" dir="ltr" />
+                </div>
+
+                <div class="form-field">
+                  <label for="prod-category" id="lbl-prod-category">التصنيف *</label>
+                  <select id="prod-category" class="admin-select" style="width:100%;" required></select>
+                </div>
+
+                <div class="form-field">
+                  <label for="prod-price" id="lbl-prod-price">السعر (اختياري — اتركه فارغًا ليظهر [السعر])</label>
+                  <input type="number" id="prod-price" class="form-input" min="0" step="0.5" dir="ltr" />
+                </div>
+
+                <div class="form-field admin-form-full">
+                  <label for="prod-desc-ar" id="lbl-prod-desc-ar">الوصف (بالعربي)</label>
+                  <textarea id="prod-desc-ar" class="form-textarea"></textarea>
+                </div>
+
+                <div class="form-field admin-form-full">
+                  <label for="prod-desc-en" id="lbl-prod-desc-en">الوصف (بالإنجليزي)</label>
+                  <textarea id="prod-desc-en" class="form-textarea" dir="ltr"></textarea>
+                </div>
+
+                <div class="form-field admin-form-full">
+                  <label id="lbl-prod-image">صورة الطبق (رفع من جهازك أو رابط / مسار صورة)</label>
+                  <div class="admin-img-picker">
+                    <div class="admin-img-preview" id="prod-img-preview">بدون صورة</div>
+                    <div class="admin-img-controls">
+                      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                        <label class="btn btn-outline btn-sm" for="prod-img-file" id="lbl-upload-img">
+                          رفع صورة
+                        </label>
+                        <input
+                          type="file"
+                          id="prod-img-file"
+                          class="admin-file-input"
+                          accept="image/*"
+                        />
+                        <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-img" hidden>
+                          إزالة الصورة
+                        </button>
+                      </div>
+                      <input
+                        type="text"
+                        id="prod-img-url"
+                        class="form-input"
+                        dir="ltr"
+                        placeholder="./images/koshary-classic.webp"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-field admin-form-full">
+                  <label class="admin-switch-row" for="prod-available">
+                    <input type="checkbox" id="prod-available" checked />
+                    <span id="lbl-prod-available">المنتج متاح للطلب حاليًا</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-error" id="product-form-error" role="alert" style="margin-top:12px;" hidden></div>
+
+              <div class="admin-form-actions">
+                <button type="submit" class="btn btn-primary btn-sm" id="btn-save-product">
+                  حفظ المنتج
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-cancel-product-2">
+                  إلغاء
+                </button>
+              </div>
+            </form>
+
+            <!-- فلاتر قائمة المنتجات -->
+            <div class="admin-filter-row">
+              <input
+                type="search"
+                id="admin-search-input"
+                class="form-input"
+                placeholder="ابحث في المنتجات..."
+              />
+              <select id="admin-filter-cat" class="admin-select" aria-label="فلترة بالتصنيف"></select>
+            </div>
+
+            <div class="admin-product-list" id="admin-product-list"></div>
+          </section>
+
+          <!-- ================= 2. تبويب التصنيفات ================= -->
+          <section id="pane-categories" role="tabpanel" aria-labelledby="tab-btn-categories" hidden>
+            <form class="admin-card" id="category-form" novalidate>
+              <div class="admin-card-title">
+                <span id="cat-form-title">إضافة تصنيف جديد</span>
+              </div>
+
+              <div class="admin-form-grid">
+                <div class="form-field">
+                  <label for="cat-label-ar" id="lbl-cat-ar">اسم التصنيف (بالعربي) *</label>
+                  <input type="text" id="cat-label-ar" class="form-input" required />
+                </div>
+                <div class="form-field">
+                  <label for="cat-label-en" id="lbl-cat-en">اسم التصنيف (بالإنجليزي)</label>
+                  <input type="text" id="cat-label-en" class="form-input" dir="ltr" />
+                </div>
+              </div>
+
+              <div class="form-error" id="cat-form-error" role="alert" style="margin-top:10px;" hidden></div>
+
+              <div class="admin-form-actions">
+                <button type="submit" class="btn btn-primary btn-sm" id="btn-add-category">
+                  + إضافة التصنيف
+                </button>
+              </div>
+            </form>
+
+            <div class="admin-cat-list" id="admin-cat-list"></div>
+          </section>
+
+          <!-- ================= 3. تبويب بيانات المطعم ================= -->
+          <section id="pane-info" role="tabpanel" aria-labelledby="tab-btn-info" hidden>
+            <form class="admin-card" id="info-form" novalidate>
+              <div class="admin-card-title">
+                <span id="info-form-title">بيانات المطعم والتواصل</span>
+              </div>
+
+              <div class="admin-form-grid">
+                <div class="form-field">
+                  <label for="info-name-ar" id="lbl-info-name-ar">اسم المطعم (بالعربي) *</label>
+                  <input type="text" id="info-name-ar" class="form-input" required />
+                </div>
+                <div class="form-field">
+                  <label for="info-name-en" id="lbl-info-name-en">اسم المطعم (بالإنجليزي)</label>
+                  <input type="text" id="info-name-en" class="form-input" dir="ltr" />
+                </div>
+
+                <div class="form-field">
+                  <label for="info-phone" id="lbl-info-phone">رقم التليفون للاتصال</label>
+                  <input type="tel" id="info-phone" class="form-input" dir="ltr" placeholder="01062597762" />
+                </div>
+                <div class="form-field">
+                  <label for="info-whatsapp" id="lbl-info-whatsapp">رقم الواتساب (بالصيغة الدولية بدون +)</label>
+                  <input type="tel" id="info-whatsapp" class="form-input" dir="ltr" placeholder="201062597762" />
+                </div>
+
+                <div class="form-field">
+                  <label for="info-hours-ar" id="lbl-info-hours-ar">المواعيد (بالعربي)</label>
+                  <input type="text" id="info-hours-ar" class="form-input" />
+                </div>
+                <div class="form-field">
+                  <label for="info-hours-en" id="lbl-info-hours-en">المواعيد (بالإنجليزي)</label>
+                  <input type="text" id="info-hours-en" class="form-input" dir="ltr" />
+                </div>
+
+                <div class="form-field">
+                  <label for="info-short-addr-ar" id="lbl-info-short-addr-ar">عنوان مختصر (بالعربي)</label>
+                  <input type="text" id="info-short-addr-ar" class="form-input" />
+                </div>
+                <div class="form-field">
+                  <label for="info-short-addr-en" id="lbl-info-short-addr-en">عنوان مختصر (بالإنجليزي)</label>
+                  <input type="text" id="info-short-addr-en" class="form-input" dir="ltr" />
+                </div>
+
+                <div class="form-field admin-form-full">
+                  <label for="info-addr-ar" id="lbl-info-addr-ar">العنوان الكامل (بالعربي)</label>
+                  <input type="text" id="info-addr-ar" class="form-input" />
+                </div>
+                <div class="form-field admin-form-full">
+                  <label for="info-addr-en" id="lbl-info-addr-en">العنوان الكامل (بالإنجليزي)</label>
+                  <input type="text" id="info-addr-en" class="form-input" dir="ltr" />
+                </div>
+
+                <div class="form-field">
+                  <label for="info-services-ar" id="lbl-info-services-ar">الخدمات (بالعربي)</label>
+                  <input type="text" id="info-services-ar" class="form-input" />
+                </div>
+                <div class="form-field">
+                  <label for="info-services-en" id="lbl-info-services-en">الخدمات (بالإنجليزي)</label>
+                  <input type="text" id="info-services-en" class="form-input" dir="ltr" />
+                </div>
+
+                <div class="form-field">
+                  <label for="info-plus-code" id="lbl-info-plus-code">Plus Code</label>
+                  <input type="text" id="info-plus-code" class="form-input" dir="ltr" />
+                </div>
+                <div class="form-field">
+                  <label for="info-maps-url" id="lbl-info-maps-url">رابط خرائط جوجل</label>
+                  <input type="url" id="info-maps-url" class="form-input" dir="ltr" />
+                </div>
+                <div class="form-field admin-form-full">
+                  <label for="info-menu-url" id="lbl-info-menu-url">رابط المنيو (للباركود المجمع)</label>
+                  <input type="url" id="info-menu-url" class="form-input" dir="ltr" placeholder="https://..." />
+                </div>
+              </div>
+
+              <div class="admin-form-actions">
+                <button type="submit" class="btn btn-primary btn-sm" id="btn-save-info">
+                  حفظ بيانات المطعم
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- ================= 4. تبويب باركود المنيو (QR Code) ================= -->
+          <section id="pane-qr" role="tabpanel" aria-labelledby="tab-btn-qr" hidden>
+            <div class="qr-layout-grid">
+              <div class="admin-card qr-controls-col" style="margin-bottom:0;">
+                <div class="admin-card-title">
+                  <span id="qr-admin-title">توليد باركود QR للمنيو</span>
+                </div>
+
+                <p style="font-size:13.5px; color:var(--color-brown-muted); margin-bottom:12px;" id="qr-admin-desc">
+                  اختر نوع الباركود أو اكتب رابط موقعك النهائي، ثم حمّل كارت جاهز للطباعة على الترابيزات أو الكاونتر أو الإعلانات.
+                </p>
+
+                <div class="qr-presets" role="group" aria-label="اختيار نوع الباركود">
+                  <button type="button" class="qr-preset-btn" data-qr-preset="menu" aria-pressed="true" id="qr-preset-menu">
+                    باركود المنيو المجمع
+                  </button>
+                  <button type="button" class="qr-preset-btn" data-qr-preset="whatsapp" aria-pressed="false" id="qr-preset-whatsapp">
+                    واتساب مباشر
+                  </button>
+                  <button type="button" class="qr-preset-btn" data-qr-preset="maps" aria-pressed="false" id="qr-preset-maps">
+                    خرائط جوجل
+                  </button>
+                  <button type="button" class="qr-preset-btn" data-qr-preset="origin" aria-pressed="false" id="qr-preset-origin">
+                    رابط الصفحة الحالية
+                  </button>
+                </div>
+
+                <div class="form-field">
+                  <label for="qr-target-url" id="lbl-qr-url">الرابط داخل الباركود</label>
+                  <input type="url" id="qr-target-url" class="form-input" dir="ltr" />
+                </div>
+
+                <div class="qr-actions">
+                  <button type="button" class="btn btn-primary btn-sm" id="admin-qr-download-card">
+                    تحميل كارت الطباعة (PNG)
+                  </button>
+                  <button type="button" class="btn btn-outline btn-sm" id="admin-qr-download-png">
+                    تحميل الباركود فقط (PNG)
+                  </button>
+                  <button type="button" class="btn btn-outline btn-sm" id="admin-qr-download-svg">
+                    تحميل SVG
+                  </button>
+                  <button type="button" class="btn btn-dark btn-sm" id="admin-qr-print">
+                    طباعة الكارت
+                  </button>
+                  <button type="button" class="btn btn-outline btn-sm" id="admin-qr-copy">
+                    نسخ الرابط
+                  </button>
+                </div>
+              </div>
+
+              <div class="qr-card-preview" id="admin-qr-card-preview">
+                <div class="qr-card-top-bar" aria-hidden="true"></div>
+                <div class="qr-card-body">
+                  <div class="qr-card-brand" id="admin-qr-brand">كشري شيخ البلد</div>
+                  <span class="qr-card-badge" id="admin-qr-badge">امسح الكود لفتح المنيو</span>
+                  <p class="qr-card-sub" id="admin-qr-sub">تصفح الأصناف واطلب عبر واتساب مباشرة</p>
+                  <div class="qr-svg-box" id="admin-qr-svg" aria-label="معاينة الباركود"></div>
+                  <div class="qr-card-meta">
+                    <div class="qr-card-phone" id="admin-qr-phone" dir="ltr">01062597762</div>
+                    <div class="qr-card-info" id="admin-qr-info">مفتوح على مدار الساعة · مطوبس، كفر الشيخ</div>
+                    <div class="qr-card-url" id="admin-qr-url-text" dir="ltr"></div>
+                  </div>
+                </div>
+                <div class="qr-card-bottom-bar" aria-hidden="true"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= 5. تبويب التصدير والنسخ ================= -->
+          <section id="pane-backup" role="tabpanel" aria-labelledby="tab-btn-backup" hidden>
+            <div class="backup-grid">
+              <div class="backup-card">
+                <div>
+                  <h3 id="bk-js-title">تحميل ملف menu-data.js</h3>
+                  <p id="bk-js-desc">نزّل الملف بعد التعديل واستبدل به js/menu-data.js على الاستضافة عشان كل الزوار يشوفوا التعديلات الجديدة.</p>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-download-js">
+                  تحميل menu-data.js
+                </button>
+              </div>
+
+              <div class="backup-card">
+                <div>
+                  <h3 id="bk-export-title">تصدير نسخة احتياطية (JSON)</h3>
+                  <p id="bk-export-desc">احفظ نسخة من جميع المنتجات والتصنيفات وبيانات المطعم في ملف JSON على جهازك.</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-export-json">
+                  تصدير JSON
+                </button>
+              </div>
+
+              <div class="backup-card">
+                <div>
+                  <h3 id="bk-import-title">استيراد نسخة احتياطية (JSON)</h3>
+                  <p id="bk-import-desc">ارفع ملف JSON محفوظ سابقًا لاسترجاع المنيو بالكامل خلال ثوانٍ.</p>
+                </div>
+                <div>
+                  <label class="btn btn-outline btn-sm" for="input-import-json" id="lbl-import-json">
+                    اختيار ملف JSON
+                  </label>
+                  <input type="file" id="input-import-json" class="admin-file-input" accept="application/json,.json" />
+                </div>
+              </div>
+
+              <div class="backup-card">
+                <div>
+                  <h3 id="bk-reset-title">استعادة البيانات الأصلية</h3>
+                  <p id="bk-reset-desc">إلغاء جميع التعديلات المحفوظة في المتصفح والرجوع للبيانات الافتراضية للمنيو.</p>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                  <button type="button" class="btn btn-danger-outline btn-sm" id="btn-reset-store">
+                    استعادة الافتراضي
+                  </button>
+                  <button type="button" class="btn btn-danger-solid btn-sm" id="btn-reset-confirm" hidden>
+                    تأكيد الاستعادة
+                  </button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-cancel" hidden>
+                    إلغاء
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- إشعار تأكيد الإجراءات خاص بصفحة الإدارة فقط -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./js/menu-data.js" defer></script>
+    <script src="./js/qrcode.js" defer></script>
+    <script src="./js/qr-card.js" defer></script>
+    <script src="./js/admin.js" defer></script>
+  </body>
+</html>
